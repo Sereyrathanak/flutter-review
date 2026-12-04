@@ -1,12 +1,10 @@
-int calculateBonus({
-  required int salary,
-  required int sales,
-  int bonusRate = 5,
-}) {
+
+void calculateBonus(int employeeNumber, int salary, int sales, {int bonusRate = 5}) {
+  int bonus = 0;
   if (sales >= 5000) {
-    return salary * bonusRate ~/ 100;
+    bonus = salary * bonusRate ~/ 100;
   }
-  return 0;
+  print("Employee $employeeNumber: $bonus");
 }
 
 void main() {
@@ -15,7 +13,6 @@ void main() {
   int bonusRate = 10;
 
   for (int i = 0; i < salaries.length; i++) {
-    int bonus = calculateBonus(salary: salaries[i], sales: sales[i], bonusRate: bonusRate);
-    print("Employee ${i + 1}: $bonus");
+    calculateBonus(i + 1, salaries[i], sales[i], bonusRate: bonusRate);
   }
 }

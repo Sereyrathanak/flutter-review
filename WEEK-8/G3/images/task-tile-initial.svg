@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="306" viewBox="0 0 400 306">
+<rect width="400" height="306" fill="#FFFFFF" stroke="#BDBDBD"/>
+<rect width="400" height="56" fill="#607D8B"/>
+<text x="16" y="35" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="20" fill="#FFFFFF">W8 - Stateful Widgets</text>
+<rect x="10" y="66" width="380" height="60" rx="20" fill="#EEEEEE"/><rect x="29" y="88.0" width="16" height="16" rx="2" fill="none" stroke="#212121" stroke-width="2"/><text x="62" y="102.0" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="18" fill="#212121" text-anchor="start">Finish homework</text>
+<rect x="10" y="146" width="380" height="60" rx="20" fill="#EEEEEE"/><rect x="29" y="168.0" width="16" height="16" rx="2" fill="none" stroke="#212121" stroke-width="2"/><text x="62" y="182.0" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="18" fill="#212121" text-anchor="start">Buy groceries</text>
+<rect x="10" y="226" width="380" height="60" rx="20" fill="#EEEEEE"/><rect x="29" y="248.0" width="16" height="16" rx="2" fill="none" stroke="#212121" stroke-width="2"/><text x="62" y="262.0" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="18" fill="#212121" text-anchor="start">Call grandma</text>
+</svg>

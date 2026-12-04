@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="306" viewBox="0 0 400 306">
+<rect width="400" height="306" fill="#FFFFFF" stroke="#BDBDBD"/>
+<rect width="400" height="56" fill="#607D8B"/>
+<text x="16" y="35" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="20" fill="#FFFFFF">W8 - Stateful Widgets</text>
+<rect x="10" y="66" width="380" height="60" rx="20" fill="#EEEEEE"/><line x1="37" y1="96.0" x2="51" y2="96.0" stroke="#212121" stroke-width="2.5"/><text x="200.0" y="104.0" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="24" fill="#F44336" font-weight="bold" text-anchor="middle">0 / 10</text><line x1="349" y1="96.0" x2="363" y2="96.0" stroke="#212121" stroke-width="2.5"/><line x1="356" y1="89.0" x2="356" y2="103.0" stroke="#212121" stroke-width="2.5"/>
+<rect x="10" y="146" width="380" height="60" rx="20" fill="#EEEEEE"/><line x1="37" y1="176.0" x2="51" y2="176.0" stroke="#212121" stroke-width="2.5"/><text x="200.0" y="184.0" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="24" fill="#F44336" font-weight="bold" text-anchor="middle">0 / 8</text><line x1="349" y1="176.0" x2="363" y2="176.0" stroke="#212121" stroke-width="2.5"/><line x1="356" y1="169.0" x2="356" y2="183.0" stroke="#212121" stroke-width="2.5"/>
+<rect x="10" y="226" width="380" height="60" rx="20" fill="#EEEEEE"/><line x1="37" y1="256.0" x2="51" y2="256.0" stroke="#212121" stroke-width="2.5"/><text x="200.0" y="264.0" font-family="Roboto, Arial, Helvetica, sans-serif" font-size="24" fill="#F44336" font-weight="bold" text-anchor="middle">0 / 20</text><line x1="349" y1="256.0" x2="363" y2="256.0" stroke="#212121" stroke-width="2.5"/><line x1="356" y1="249.0" x2="356" y2="263.0" stroke="#212121" stroke-width="2.5"/>
+</svg>

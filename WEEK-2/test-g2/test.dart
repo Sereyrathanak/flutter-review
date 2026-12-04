@@ -22,9 +22,6 @@ void main() {
   int? deliveryFee = 5;
   int freeDeliveryLimit = 50;
 
-
-  // For each order, compute the delivery price
-  // with your function and print it.
   for (final entry in orders.entries){
     int price = calcualateDelivery(orderPrice: entry.value, freeDeliveryLimit: freeDeliveryLimit, deliveryFee: deliveryFee);
     print("${entry.key}: $price");

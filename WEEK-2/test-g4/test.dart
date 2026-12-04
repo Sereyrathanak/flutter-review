@@ -9,6 +9,7 @@ int calculateTicketPrice({
   } else {
     price = ticketPrice;
   }
+  
   if (snack != null) {
     price = price + snack;
   }
