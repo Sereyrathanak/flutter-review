@@ -19,8 +19,35 @@ enum Member {
 //  Create your stateless widget MemberCard here
 //
 //
- 
 
+class MemberCard extends StatelessWidget {
+  const MemberCard({super.key, required this.member, this.isSelected = false});
+
+  final Member member;
+  final bool isSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: isSelected ? Colors.blue[300] : Colors.grey[300],
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Row(
+        children: [
+          CircleAvatar(
+            radius: 25,
+            backgroundImage: AssetImage(member.imagePath),
+          ),
+          const SizedBox(width: 30),
+          Text(member.name),
+        ],
+      ),
+    );
+  }
+}
 void main() {
   runApp(
     MaterialApp(
@@ -33,13 +60,17 @@ void main() {
             style: TextStyle(color: Colors.white),
           ),
         ),
-        body: Center(
+        body: ListView(
           // REMOVE THIS CODE AND REPLACE WITH YOUR OWN CODE
           // We give here an example of CircleAvatar usage (with an image path)
-          child: CircleAvatar(
-            radius: 25,
-            backgroundImage: AssetImage(Member.alex.imagePath),
-          ),
+          children: const [
+            MemberCard(member: Member.alex),
+            MemberCard(member: Member.jacob, isSelected: true),
+            MemberCard(member: Member.daniel),
+            MemberCard(member: Member.mia),
+            MemberCard(member: Member.noah, isSelected: true),
+            MemberCard(member: Member.ethan),
+          ],
         ),
       ),
     ),
