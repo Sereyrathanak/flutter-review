@@ -5,16 +5,41 @@ class Goal {
 
   final String title;
   final int target;
+  
 }
 
 //
 //  TODO: convert this StatelessWidget into a StatefulWidget
 //        and implement the behaviour described in INSTRUCTIONS.md
 //
-class GoalCounter extends StatelessWidget {
+class GoalCounter extends StatefulWidget {
   const GoalCounter({super.key, required this.goal});
 
   final Goal goal;
+
+  @override
+  State<GoalCounter> createState() => _GoalCounterState();
+}
+
+class _GoalCounterState extends State<GoalCounter> {
+  int count = 0; 
+  bool get isDone => count == widget.goal.target; 
+
+  void increase(){
+    if(count < widget.goal.target ){
+      setState(() {
+        count++; 
+      });
+    }
+  }
+
+  void decrease(){
+    if (count > 0){
+      setState(() {
+        count--; 
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,24 +47,25 @@ class GoalCounter extends StatelessWidget {
       margin: EdgeInsets.all(10),
       padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
       decoration: BoxDecoration(
-        color: Colors.grey[200],
+        color: isDone ? Colors.green[200]: Colors.grey[100],
         borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         children: [
+          if(isDone) Icon(Icons.check_circle, color: Colors.green,), 
           Expanded(
-            child: Text(goal.title, style: TextStyle(fontSize: 18)),
+            child: Text(widget.goal.title, style: TextStyle(fontSize: 18)),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: () => decrease(),
             icon: Icon(Icons.remove),
           ),
           Text(
-            "0 / ${goal.target}",
+            "$count / ${widget.goal.target}",
             style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: ()=> increase(),
             icon: Icon(Icons.add),
           ),
         ],

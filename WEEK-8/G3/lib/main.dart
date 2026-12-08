@@ -6,14 +6,68 @@ enum TaskStatus { todo, inProgress, done }
 //  TODO: convert this StatelessWidget into a StatefulWidget
 //        and implement the behaviour described in INSTRUCTIONS.md
 //
-class TaskTile extends StatelessWidget {
+class TaskTile extends StatefulWidget {
   const TaskTile({super.key, required this.title});
 
   final String title;
 
   @override
+  State<TaskTile> createState() => _TaskTileState();
+}
+
+class _TaskTileState extends State<TaskTile> {
+
+  TaskStatus status = TaskStatus.todo; 
+
+  void nextTask(){
+    setState(() {
+      switch(status){
+        case TaskStatus.todo: 
+        status = TaskStatus.inProgress;
+
+        case TaskStatus.inProgress:
+        status = TaskStatus.done; 
+
+        case TaskStatus.done:
+        status = TaskStatus.todo; 
+      }
+    });
+  }
+
+  IconData get icon{
+    switch (status){
+      case TaskStatus.todo:
+      return Icons.check_box_outline_blank; 
+      
+      case TaskStatus.inProgress:
+      return Icons.indeterminate_check_box; 
+
+      case TaskStatus.done: 
+      return Icons.check_box; 
+    }
+  }
+
+  Color get titleColor{
+    switch (status){
+      case TaskStatus.todo:
+      return Colors.black; 
+      
+      case TaskStatus.inProgress:
+      return Colors.orange; 
+
+      case TaskStatus.done: 
+      return Colors.grey; 
+    }
+  }
+
+ TextDecoration get titleDecoration =>
+    status == TaskStatus.done ? TextDecoration.lineThrough : TextDecoration.none;
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
+    return GestureDetector(
+      onTap: ()=> nextTask(),
+      child: Container(
       margin: EdgeInsets.all(10),
       padding: EdgeInsets.symmetric(horizontal: 15, vertical: 15),
       decoration: BoxDecoration(
@@ -22,20 +76,21 @@ class TaskTile extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.check_box_outline_blank),
+          Icon(icon),
           SizedBox(width: 15),
           Expanded(
             child: Text(
-              title,
+              widget.title,
               style: TextStyle(
                 fontSize: 18,
-                color: Colors.black,
-                decoration: TextDecoration.none,
+                color: titleColor,
+                decoration: titleDecoration,
               ),
             ),
           ),
         ],
       ),
+      )
     );
   }
 }

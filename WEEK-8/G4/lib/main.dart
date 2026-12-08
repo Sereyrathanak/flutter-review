@@ -6,10 +6,35 @@ const int maxStars = 4;
 //  TODO: convert this StatelessWidget into a StatefulWidget
 //        and implement the behaviour described in INSTRUCTIONS.md
 //
-class StarRating extends StatelessWidget {
+class StarRating extends StatefulWidget {
   const StarRating({super.key, required this.title});
 
   final String title;
+
+  @override
+  State<StarRating> createState() => _StarRatingState();
+}
+
+class _StarRatingState extends State<StarRating> {
+
+  int stars = 0; 
+
+  void increase(){
+    if (stars < maxStars){
+      setState(() {
+        stars++; 
+      });
+    }
+  }
+
+  void decrease(){
+    if (stars > 0){
+      setState(() {
+        stars--; 
+      });
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -23,18 +48,21 @@ class StarRating extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(title, style: TextStyle(fontSize: 18)),
+            child: Text(widget.title, style: TextStyle(fontSize: 18)),
           ),
           IconButton(
-            onPressed: () {},
+            onPressed: ()=> decrease(),
             icon: Icon(Icons.remove),
           ),
-          Icon(Icons.star_border, color: Colors.grey),
-          Icon(Icons.star_border, color: Colors.grey),
-          Icon(Icons.star_border, color: Colors.grey),
-          Icon(Icons.star_border, color: Colors.grey),
+          
+
+          for (int i=0; i< maxStars; i++)
+            i< stars ?
+            Icon(Icons.star, color: Colors.amber)  :    
+            Icon(Icons.star_border, color: Colors.grey), 
+
           IconButton(
-            onPressed: () {},
+            onPressed: () => increase(),
             icon: Icon(Icons.add),
           ),
         ],

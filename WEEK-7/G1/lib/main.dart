@@ -61,8 +61,6 @@ void main() {
           ),
         ),
         body: ListView(
-          // REMOVE THIS CODE AND REPLACE WITH YOUR OWN CODE
-          // We give here an example of CircleAvatar usage (with an image path)
           children: const [
             MemberCard(member: Member.alex),
             MemberCard(member: Member.jacob, isSelected: true),
